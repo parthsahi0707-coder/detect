@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body style="text-align: center; font-family: sans-serif;">
+  <h1>Insect Detector (Ants vs Bees)</h1>
+  <input type="file" id="imageUpload" accept="image/*">
+  <button onclick="uploadImage()">Detect Insect</button>
+  <h2 id="result"></h2>
+
+  <script>
+    async function uploadImage() {
+      const fileInput = document.getElementById('imageUpload');
+      const formData = new FormData();
+      formData.append('file', fileInput.files[0]);
+
+      document.getElementById('result').innerText = "Analyzing...";
+
+      const response = await fetch('/api/predict', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await response.json();
+      document.getElementById('result').innerText = "It's a: " + data.prediction;
+    }
+  </script>
+</body>
+</html>
